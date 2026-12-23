@@ -1,0 +1,16 @@
+{
+  "name": "prism-agent-eval",
+  "version": "1.0.0",
+  "description": "棱镜 Prism · 从需求文档到上线门禁的 Agent 评测平台",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "promptfoo": "0.128.0"
+  }
+}

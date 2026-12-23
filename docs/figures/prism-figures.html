@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>棱镜 Prism · Agent 评测平台 视觉图集</title>
+<style>
+  :root {
+    --bg: #F6F5FC;
+    --surface: #FFFFFF;
+    --surface-soft: #F9F8FF;
+    --border: #E4E0FA;
+    --border-strong: #CFC7F7;
+    --ink: #191536;
+    --ink-2: #4E486E;
+    --ink-3: #7A7499;
+    --violet: #6D4AFF;
+    --violet-deep: #4C2CE0;
+    --violet-soft: #F1EEFF;
+    --cyan: #0284C7;
+    --cyan-soft: #E0F2FE;
+    --emerald: #059669;
+    --emerald-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --rose: #E11D48;
+    --rose-soft: #FFF1F2;
+    --sans: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: "Noto Sans Mono CJK SC", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ECEAF7;
+    font-family: var(--sans);
+    color: var(--ink);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Base Figure Canvas */
+  .fig {
+    width: 1200px;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(109, 74, 255, 0.09), transparent 36%),
+      radial-gradient(circle at 6% 94%, rgba(56, 189, 248, 0.09), transparent 34%),
+      radial-gradient(#DAD5F5 1px, transparent 1px),
+      var(--bg);
+    background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 36px 40px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+  .fig-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .fig-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--violet);
+    background: var(--violet-soft);
+    border: 1px solid #DDD6FE;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .fig-title {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .fig-sub {
+    font-size: 15px;
+    color: var(--ink-2);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .fig-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Reusable Cards & Badges */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 18px rgba(45, 29, 122, 0.045);
+  }
+  .card-soft {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-v { background: var(--violet-soft); color: var(--violet-deep); border: 1px solid #DDD6FE; }
+  .pill-c { background: var(--cyan-soft); color: var(--cyan); border: 1px solid #BAE6FD; }
+  .pill-g { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #A7F3D0; }
+  .pill-a { background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A; }
+  .pill-r { background: var(--rose-soft); color: var(--rose); border: 1px solid #FECDD3; }
+  .mono { font-family: var(--mono); }
+  .num-badge {
+    width: 28px; height: 28px; border-radius: 9px;
+    background: linear-gradient(135deg, #7C5CFF, #5B38F5);
+    color: #fff; font-family: var(--mono); font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+
+  /* ============ 01 HERO ============ */
+  #fig-hero {
+    background:
+      radial-gradient(ellipse 65% 80% at 88% 12%, rgba(139, 92, 246, 0.36), transparent 60%),
+      radial-gradient(ellipse 50% 65% at 15% 95%, rgba(56, 189, 248, 0.25), transparent 58%),
+      radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(135deg, #120E29 0%, #1D1548 54%, #152245 100%);
+    background-size: 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+    border: 1px solid rgba(167, 139, 250, 0.32);
+    color: #FFFFFF;
+    padding: 46px 48px 42px;
+  }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px;
+  }
+  .hero-logo-wrap {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-icon-box {
+    width: 64px; height: 64px; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(182, 167, 255, 0.36);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(103, 70, 244, 0.38);
+  }
+  .hero-kicker {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+    color: #A5F3FC; font-weight: 700; margin-bottom: 4px;
+  }
+  .hero-name {
+    font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF;
+  }
+  .hero-name span { color: #C4B5FD; font-weight: 600; font-size: 22px; margin-left: 10px; }
+  .hero-tag-right {
+    font-family: var(--mono); font-size: 12px; color: #DDD6FE;
+    background: rgba(109, 74, 255, 0.24); border: 1px solid rgba(167, 139, 250, 0.4);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .hero-headline {
+    font-size: 35px; font-weight: 800; line-height: 1.28; letter-spacing: -0.02em;
+    max-width: 1100px; margin-bottom: 14px;
+  }
+  .hero-headline .grad {
+    background: linear-gradient(90deg, #C4B5FD 0%, #67E8F9 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-desc {
+    font-size: 16px; line-height: 1.65; color: #CBD5E1; max-width: 920px; margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  .hero-stat {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(196, 181, 253, 0.22);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .hero-stat-val {
+    font-family: var(--mono); font-size: 24px; font-weight: 800;
+    background: linear-gradient(90deg, #FFFFFF, #A5F3FC);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+  }
+  .hero-stat-lbl {
+    font-size: 13px; color: #CBD5E1; margin-top: 4px; font-weight: 500;
+  }
+
+  /* ============ 02 OVERVIEW ============ */
+  .ov-steps {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 20px;
+  }
+  .ov-step {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px 14px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 4px 14px rgba(45, 29, 122, 0.04);
+  }
+  .ov-step-top { display: flex; align-items: center; gap: 8px; }
+  .ov-step-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .ov-role {
+    border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45;
+  }
+  .ov-role-ai { background: var(--violet-soft); color: #3B1EC9; border: 1px solid #E2DBFF; }
+  .ov-role-hu { background: var(--cyan-soft); color: #075985; border: 1px solid #CBEAFE; }
+  .ov-role b { display: inline-block; font-size: 11px; font-family: var(--mono); margin-bottom: 2px; opacity: 0.85; }
+  .ov-loops {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
+  }
+  .ov-loop-bar {
+    border-radius: 14px; padding: 13px 18px; display: flex; align-items: center; gap: 12px;
+    font-size: 13.5px; line-height: 1.45;
+  }
+  .ov-outputs {
+    background: linear-gradient(135deg, #F5F2FF 0%, #EEF8FF 100%);
+    border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 20px;
+  }
+  .ov-outputs-title {
+    font-size: 13px; font-weight: 800; color: var(--violet-deep); letter-spacing: 0.04em;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .ov-out-item {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+  }
+  .ov-out-item h4 { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .ov-out-item p { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+  /* ============ 03 COMPARE ============ */
+  .cmp-wrap { display: grid; grid-template-columns: 420px 1fr; gap: 22px; align-items: stretch; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cmp-table th {
+    text-align: center; padding: 10px 8px; font-size: 12.5px; font-weight: 800;
+    color: var(--ink-2); border-bottom: 2px solid var(--border);
+  }
+  .cmp-table th:first-child { text-align: left; padding-left: 12px; }
+  .cmp-table th.hl {
+    background: var(--violet-soft); color: var(--violet-deep); border-radius: 10px 10px 0 0;
+  }
+  .cmp-table td {
+    padding: 8.5px 8px; border-bottom: 1px solid #EFEDFB; text-align: center; color: var(--ink-2);
+  }
+  .cmp-table td:first-child { text-align: left; padding-left: 12px; font-weight: 600; color: var(--ink); }
+  .cmp-table td.hl { background: #FAF8FF; font-weight: 800; color: var(--violet-deep); }
+  .dot-full { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); }
+  .dot-half { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #94A3B8; background: linear-gradient(90deg, #94A3B8 50%, transparent 50%); }
+  .dot-none { color: #CBD5E1; font-weight: 700; }
+
+  /* ============ 04 PRINCIPLES ============ */
+  .pri-card {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 20px 20px 22px;
+    box-shadow: 0 4px 16px rgba(45, 29, 122, 0.04); display: flex; flex-direction: column; gap: 10px;
+  }
+  .pri-top { display: flex; align-items: center; gap: 11px; }
+  .pri-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+  .pri-body { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+
+  /* ============ 05 LOOP ============ */
+  .loop-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 22px; }
+  .loop-node {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 12px; text-align: center; position: relative;
+    box-shadow: 0 4px 12px rgba(45, 29, 122, 0.04);
+  }
+  .loop-node.active { border-color: var(--violet); background: #FAF8FF; }
+  .loop-num {
+    font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--violet);
+    background: var(--violet-soft); width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px;
+  }
+  .loop-node h4 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .loop-node p { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+  .loop-card {
+    border-radius: 16px; padding: 20px 22px; border: 1.5px solid;
+  }
+
+  /* ============ 06 PRD ============ */
+  .prd-wrap { display: grid; grid-template-columns: 450px 36px 1fr; gap: 10px; align-items: center; }
+  .prd-doc {
+    background: #171333; color: #E2E8F0; border-radius: 16px; padding: 20px 22px;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.75;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+  }
+  .prd-ln { color: #64748B; display: inline-block; width: 26px; user-select: none; }
+  .prd-hl-v { background: rgba(139, 92, 246, 0.28); color: #EDE9FE; padding: 1px 5px; border-radius: 4px; }
+  .prd-hl-c { background: rgba(56, 189, 248, 0.22); color: #BAE6FD; padding: 1px 5px; border-radius: 4px; }
+
+  /* ============ 07 FLOW ============ */
+  .flow-trunk {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px;
+  }
+  .flow-col { display: flex; flex-direction: column; gap: 10px; }
+  .flow-main {
+    background: linear-gradient(135deg, #6D4AFF, #5232E8); color: #FFFFFF;
+    border-radius: 14px; padding: 13px 14px;
+    box-shadow: 0 6px 18px rgba(109, 74, 255, 0.22);
+  }
+  .flow-main .step-id { font-family: var(--mono); font-size: 11px; opacity: 0.85; }
+  .flow-main h4 { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .flow-fork {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 13px; padding: 12px 13px;
+    font-size: 12.5px; line-height: 1.45; color: var(--ink-2); flex: 1;
+  }
+  .flow-fork-cond { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .fork-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .fork-tile {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+  }
+  .fork-tile h5 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+  .fork-tile p { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+  /* ============ 08 CASES ============ */
+  .cases-top { display: grid; grid-template-columns: 410px 1fr; gap: 18px; margin-bottom: 18px; }
+  .map-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-radius: 10px; background: var(--surface-soft);
+    border: 1px solid #ECE9FA; font-size: 13px; margin-bottom: 8px;
+  }
+  .map-row:last-child { margin-bottom: 0; }
+
+  /* ============ 09 CHECKS ============ */
+  .checks-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tier-row {
+    border-radius: 14px; padding: 13px 16px; border: 1px solid; margin-bottom: 11px;
+  }
+  .tier-row:last-child { margin-bottom: 0; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .chip {
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+    background: #F4F2FE; color: var(--ink); border: 1px solid #E3DDFB;
+  }
+
+  /* ============ 10 CALIB ============ */
+  .calib-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+  .big-metric {
+    font-family: var(--mono); font-size: 46px; font-weight: 800;
+    background: linear-gradient(90deg, #6D4AFF, #0284C7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+
+  /* ============ 11 GATE ============ */
+  .gate-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .gate-item {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 13px;
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .gate-item-left { display: flex; align-items: center; gap: 12px; }
+  .gate-item h4 { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .gate-item span { font-size: 13px; color: var(--ink-2); }
+
+  /* ============ 12 TRIAGE ============ */
+  .triage-grid { display: grid; grid-template-columns: 290px 260px 1fr; gap: 16px; align-items: stretch; }
+  .layer-pill {
+    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    border: 1px solid var(--border); background: #FFFFFF; margin-bottom: 7px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .layer-pill.ruler { background: var(--amber-soft); border-color: #FCD34D; color: #92400E; }
+
+  /* ============ 13 PLATFORM ============ */
+  .plat-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .mini-ui {
+    background: #FFFFFF; border: 1px solid var(--border-strong); border-radius: 16px;
+    padding: 16px 18px; box-shadow: 0 6px 20px rgba(45, 29, 122, 0.05);
+  }
+  .mini-ui-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: #D8D3F5; }
+
+  /* ============ 14 COLLAB ============ */
+  .collab-lanes { display: grid; grid-template-columns: 110px repeat(4, 1fr); gap: 12px; align-items: center; margin-bottom: 14px; }
+  .lane-lbl {
+    font-size: 14px; font-weight: 800; text-align: center; padding: 12px 8px; border-radius: 12px;
+  }
+  .lane-box {
+    border-radius: 13px; padding: 13px 14px; font-size: 13.5px; font-weight: 700; text-align: center;
+  }
+
+  /* ============ 15 ARCH ============ */
+  .arch-grid { display: grid; grid-template-columns: 190px 1fr 220px; gap: 16px; align-items: stretch; }
+  .arch-box {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  .arch-mod {
+    background: var(--surface-soft); border: 1px solid #E3DDFB; border-radius: 11px;
+    padding: 10px 12px; font-size: 12.5px;
+  }
+  .arch-mod h5 { font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .arch-mod p { color: var(--ink-2); line-height: 1.4; }
+
+  /* ============ 16 RUN ============ */
+  .run-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .run-step {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 15px; padding: 16px;
+    box-shadow: 0 4px 14px rgba(45, 29, 122, 0.04);
+  }
+  .run-step h4 { font-size: 15px; font-weight: 800; margin: 8px 0 5px; color: var(--ink); }
+  .run-step p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+  /* ============ 17 PROTOCOL ============ */
+  .proto-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .msg-bubble {
+    border-radius: 13px; padding: 11px 14px; font-size: 12.5px; line-height: 1.5; margin-bottom: 10px;
+  }
+  .msg-req { background: var(--violet-soft); border: 1px solid #DDD6FE; color: #2E1065; }
+  .msg-res { background: var(--cyan-soft); border: 1px solid #BAE6FD; color: #0C4A6E; }
+  .code-dark {
+    background: #171333; color: #E2E8F0; border-radius: 13px; padding: 14px 16px;
+    font-family: var(--mono); font-size: 11.8px; line-height: 1.65; white-space: pre-wrap;
+  }
+
+  /* ============ 18 SECURITY ============ */
+  .sec-wrap { display: grid; grid-template-columns: 1.35fr 40px 1fr; gap: 10px; align-items: center; }
+  .sec-zone {
+    background: linear-gradient(135deg, #F5F2FF 0%, #FFFFFF 100%);
+    border: 2px solid var(--violet); border-radius: 18px; padding: 20px 22px;
+  }
+
+  /* ============ 19 START ============ */
+  .start-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .start-card {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .cmd-pill {
+    background: #171333; color: #A5F3FC; font-family: var(--mono); font-size: 12px;
+    padding: 8px 10px; border-radius: 9px; line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 HERO -->
+<section class="fig" id="fig-hero">
+  <div class="hero-top">
+    <div class="hero-logo-wrap">
+      <div class="hero-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="44" height="44">
+ <defs>
+  <linearGradient id="pa" x2=".7" y2="1"><stop stop-color="#b6a7ff"/><stop offset="1" stop-color="#6746f4"/></linearGradient>
+  <linearGradient id="pb" x1="1" x2="0" y2=".3"><stop stop-color="#9461ff"/><stop offset="1" stop-color="#4222cd"/></linearGradient>
+  <linearGradient id="pc"><stop stop-color="#6750fc"/><stop offset="1" stop-color="#55ccff"/></linearGradient>
+ </defs>
+ <path fill="url(#pa)" d="M1 32 17.8 3Q20 0 22 3l5 9-12 21Q14 35 11 35H3q-3 0-2-3"/>
+ <path fill="url(#pb)" d="m20 24 7-12 12 20q1 3-2 3H26Z"/>
+ <path fill="url(#pc)" d="m14 35 6-11 6 11Z"/>
+</svg></div>
+      <div>
+        <div class="hero-kicker">PRISM · LOCAL-FIRST AGENT EVALUATION PLATFORM</div>
+        <div class="hero-name">棱镜 Prism <span>Agent 评测平台</span></div>
+      </div>
+    </div>
+    <div class="hero-tag-right">PRD → 流程 → 用例 → 评测 → 门禁 → 归因</div>
+  </div>
+  <div class="hero-headline">
+    把一份需求文档，折射成一套<span class="grad">能为上线把关</span>的 Agent 评测体系
+  </div>
+  <div class="hero-desc">
+    AI 负责拆需求、画流程、按岔口出题、写判分标准、并发跑评测与失败归因；人只在关键节点审阅确认，用同一把可追溯的尺子衡量每一次版本迭代。
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">7</div><div class="hero-stat-lbl">步评测闭环</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">6</div><div class="hero-stat-lbl">类流程岔口</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">4</div><div class="hero-stat-lbl">套分级评测集</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">3</div><div class="hero-stat-lbl">层二元判分项</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">5</div><div class="hero-stat-lbl">项上线硬门禁</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">≥80%</div><div class="hero-stat-lbl">人机一致率门槛</div></div>
+  </div>
+</section>
+
+<!-- 02 OVERVIEW -->
+<section class="fig" id="fig-overview">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 01 OVERVIEW</div>
+      <div class="fig-title">一图看懂：从需求文档到上线结论的端到端流水线</div>
+      <div class="fig-sub">每一步由 AI 起草并停下等待确认，人点确认后自动推进下一步，形成「修 Agent / 修尺子」双闭环</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="ov-steps">
+    <div class="ov-step">
+      <div class="ov-step-top"><span class="num-badge">01</span><span class="ov-step-title">导入需求</span></div>
+      <div class="ov-role ov-role-ai"><b>AI 执行</b><br>解析飞书 / Word / MD 文本并编号</div>
+      <div class="ov-role ov-role-hu"><b>人拍板</b><br>勾选授权后才发往模型</div>
+    </div>
+    <div class="ov-step">
+      <div class="ov-step-top"><span class="num-badge">02</span><span class="ov-step-title">拆解需求</span></div>
+      <div class="ov-role ov-role-ai"><b>AI 执行</b><br>提取指标、场景与主干岔口流程图</div>
+      <div class="ov-role ov-role-hu"><b>人拍板</b><br>核对出处并确认流程图</div>
+    </div>
+    <div class="ov-step">
+      <div class="ov-step-top"><span class="num-badge">03</span><span class="ov-step-title">出题定标准</span></div>
+      <div class="ov-role ov-role-ai"><b>AI 执行</b><br>按岔口生成用例与三层是/否检查项</div>
+      <div class="ov-role ov-role-hu"><b>人拍板</b><br>确认题目与判分标准</div>
+    </div>
+    <div class="ov-step">
+      <div class="ov-step-top"><span class="num-badge">04</span><span class="ov-step-title">自动评测</span></div>
+      <div class="ov-role ov-role-ai"><b>AI 执行</b><br>冻结评测集版本，每题重复跑 k 次</div>
+      <div class="ov-role ov-role-hu"><b>人拍板</b><br>选择待测 Agent 版本</div>
+    </div>
+    <div class="ov-step">
+      <div class="ov-step-top"><span class="num-badge">05</span><span class="ov-step-title">复核与门禁</span></div>
+      <div class="ov-role ov-role-ai"><b>AI 执行</b><br>规则 + 举证裁判，自动核算 5 项门禁</div>
+      <div class="ov-role ov-role-hu"><b>人拍板</b><br>人工抽查 10–20 条校准裁判</div>
+    </div>
+    <div class="ov-step">
+      <div class="ov-step-top"><span class="num-badge">06</span><span class="ov-step-title">归因与回流</span></div>
+      <div class="ov-role ov-role-ai"><b>AI 执行</b><br>按 7 层自动定位失败根因并附证据</div>
+      <div class="ov-role ov-role-hu"><b>人拍板</b><br>决定修 Agent 还是修尺子</div>
+    </div>
+  </div>
+  <div class="ov-loops">
+    <div class="ov-loop-bar" style="background:#FAF8FF;border:1.5px solid #C4B5FD;color:#3B1EC9;">
+      <span class="pill pill-v">闭环 A · 修 Agent</span>
+      <span>确认是模型/工具/提示词问题 → <b>评测集保持不变</b>，登记新版本重跑对比退步</span>
+    </div>
+    <div class="ov-loop-bar" style="background:#FFFBEB;border:1.5px solid #FCD34D;color:#92400E;">
+      <span class="pill pill-a">闭环 B · 修尺子</span>
+      <span>确认是用例/规则/裁判有误 → 修订并<b>升评测集版本</b>，扩成一类题防再犯</span>
+    </div>
+  </div>
+  <div class="ov-outputs">
+    <div class="ov-outputs-title">最终交付的 5 项结构化资产</div>
+    <div class="grid-5">
+      <div class="ov-out-item"><h4>带出处的 PRD 拆解</h4><p>每条指标与场景标注原文行号，无原文标「推断」</p></div>
+      <div class="ov-out-item"><h4>业务岔口流程图</h4><p>主干步骤 + 6 类岔口，漏出题的节点自动标红</p></div>
+      <div class="ov-out-item"><h4>版本化分级评测集</h4><p>必过 / 黄金 / 错题 / 挑战四集分工，版本可对比</p></div>
+      <div class="ov-out-item"><h4>可追溯上线结论</h4><p>放行 · 拦下 · 待复核，直接给出决策而非模糊均分</p></div>
+      <div class="ov-out-item"><h4>Bad Case 归因台账</h4><p>记录失败原话、步骤、层级与去向，形成沉淀</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COMPARE -->
+<section class="fig" id="fig-compare">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 02 POSITIONING</div>
+      <div class="fig-title">定位与差异：补齐评测前后两头，而不只是跑分</div>
+      <div class="fig-sub">传统工具重点解决「怎么执行与打分」；棱镜 Prism 补全「题从哪来、能不能上线、错了往哪改」</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="cmp-wrap">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div style="font-size:14px;font-weight:800;margin-bottom:8px;">能力覆盖 × 落地门槛象限</div>
+      <svg viewBox="0 0 380 310" width="100%" style="display:block;">
+        <defs>
+          <linearGradient id="qhl" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#EDE9FE" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+        <rect x="44" y="18" width="318" height="248" rx="12" fill="#FAF9FF" stroke="#E4E0FA"/>
+        <rect x="203" y="18" width="159" height="124" rx="10" fill="url(#qhl)"/>
+        <line x1="203" y1="18" x2="203" y2="266" stroke="#CFC7F7" stroke-dasharray="4 4"/>
+        <line x1="44" y1="142" x2="362" y2="142" stroke="#CFC7F7" stroke-dasharray="4 4"/>
+        <text x="54" y="36" font-size="11" fill="#7A7499">好上手 · 只覆盖局部</text>
+        <text x="214" y="36" font-size="11" fill="#5B38F5" font-weight="700">全流程闭环 · 低门槛</text>
+        <text x="54" y="256" font-size="11" fill="#7A7499">灵活 · 需写脚本搭建</text>
+        <text x="214" y="256" font-size="11" fill="#7A7499">全流程 · 需重工程投入</text>
+        <!-- Points -->
+        <circle cx="96" cy="82" r="7" fill="#94A3B8"/>
+        <text x="108" y="86" font-size="12" fill="#475569" font-weight="600">人工抽查</text>
+        <circle cx="115" cy="198" r="7" fill="#64748B"/>
+        <text x="127" y="202" font-size="12" fill="#475569" font-weight="600">评测脚本 / 框架</text>
+        <circle cx="164" cy="112" r="7" fill="#0284C7"/>
+        <text x="126" y="132" font-size="12" fill="#0369A1" font-weight="600">观测与打分面板</text>
+        <circle cx="288" cy="204" r="7" fill="#64748B"/>
+        <text x="246" y="226" font-size="12" fill="#475569" font-weight="600">自建评测工程</text>
+        <!-- Prism Highlight -->
+        <circle cx="296" cy="78" r="16" fill="#6D4AFF" fill-opacity="0.18"/>
+        <circle cx="296" cy="78" r="9" fill="#6D4AFF"/>
+        <text x="256" y="110" font-size="13.5" fill="#4C2CE0" font-weight="800">棱镜 Prism</text>
+        <!-- Axis Labels -->
+        <text x="44" y="292" font-size="11.5" fill="#5D587A">← 只管执行与打分</text>
+        <text x="248" y="292" font-size="11.5" fill="#5D587A">需求到回流全覆盖 →</text>
+        <text x="16" y="180" font-size="11.5" fill="#5D587A" transform="rotate(-90 16 180)">低门槛 / 零代码 →</text>
+      </svg>
+      <div style="display:flex;gap:14px;font-size:12px;color:var(--ink-2);padding-top:8px;border-top:1px solid var(--border);">
+        <span><i class="dot-full" style="vertical-align:middle;margin-right:4px;"></i>内置支持</span>
+        <span><i class="dot-half" style="vertical-align:middle;margin-right:4px;"></i>部分/需自建</span>
+        <span><span class="dot-none">—</span> 通常不含</span>
+      </div>
+    </div>
+    <div class="card" style="padding:14px 16px;">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>核心能力维度（10 项）</th>
+            <th>人工抽查</th>
+            <th>评测框架</th>
+            <th>观测面板</th>
+            <th class="hl">棱镜 Prism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>从 PRD 自动拆解需求并标注行号出处</td><td><span class="dot-none">—</span></td><td><span class="dot-none">—</span></td><td><span class="dot-none">—</span></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>按流程主干与 6 类岔口校验用例覆盖</td><td><span class="dot-none">—</span></td><td><span class="dot-none">—</span></td><td><span class="dot-none">—</span></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>二元（是/否）三层检查项体系</td><td><i class="dot-half"></i></td><td><i class="dot-half"></i></td><td><i class="dot-half"></i></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>确定性规则优先，减少模型判分噪音</td><td><span class="dot-none">—</span></td><td><i class="dot-full"></i></td><td><i class="dot-half"></i></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>LLM 裁判逐条举证，判不出转人工待核</td><td><span class="dot-none">—</span></td><td><i class="dot-half"></i></td><td><i class="dot-half"></i></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>人工校准裁判（一致率 / 误放 / 误杀）</td><td><span class="dot-none">—</span></td><td><span class="dot-none">—</span></td><td><i class="dot-half"></i></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>冻结评测集版本，同尺对比新旧 Agent</td><td><span class="dot-none">—</span></td><td><i class="dot-full"></i></td><td><i class="dot-half"></i></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>5 项硬指标输出「放行/拦下/待复核」</td><td><span class="dot-none">—</span></td><td><i class="dot-half"></i></td><td><span class="dot-none">—</span></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>7 层自动归因 + 一个错扩成一类题</td><td><span class="dot-none">—</span></td><td><span class="dot-none">—</span></td><td><span class="dot-none">—</span></td><td class="hl"><i class="dot-full"></i></td></tr>
+          <tr><td>本地开箱即用，无需写评测代码</td><td><i class="dot-full"></i></td><td><span class="dot-none">—</span></td><td><i class="dot-half"></i></td><td class="hl"><i class="dot-full"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PRINCIPLES -->
+<section class="fig" id="fig-principles">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 03 METHODOLOGY</div>
+      <div class="fig-title">六大评测设计原则</div>
+      <div class="fig-sub">即使脱离平台手工开展 Agent 评测，这六条硬原则也能直接复用</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="grid-3">
+    <div class="pri-card">
+      <div class="pri-top"><span class="num-badge">01</span><div class="pri-title">全链路可追溯</div></div>
+      <div class="pri-body">从 PRD 原文 → 指标 → 场景 → 流程岔口 → 用例 → 检查项 → 运行结果 → 门禁 → Bad Case，每一环都保留上游出处，不凭空拍脑袋。</div>
+    </div>
+    <div class="pri-card">
+      <div class="pri-top"><span class="num-badge">02</span><div class="pri-title">单一变量对比</div></div>
+      <div class="pri-body">对比 Agent v1 与 v2 时，必须锁定同一版评测集、同一套裁判与同一环境；若尺子已升级，系统直接标记「不可比」防止误判。</div>
+    </div>
+    <div class="pri-card">
+      <div class="pri-top"><span class="num-badge">03</span><div class="pri-title">二元化判定</div></div>
+      <div class="pri-body">每条检查项只答「是 / 否」，拒绝模糊的 1–10 分制。说不清含义的综合平均分，无法支撑严肃的上线放行决策。</div>
+    </div>
+    <div class="pri-card">
+      <div class="pri-top"><span class="num-badge">04</span><div class="pri-title">三层严重度分级</div></div>
+      <div class="pri-body"><span class="pill pill-r">一票否决</span> 触碰即出事故；<span class="pill pill-v">成功必需</span> 缺项不算办成；<span class="pill pill-a">质量诊断</span> 仅作体验与优化参考，不误拦上线。</div>
+    </div>
+    <div class="pri-card">
+      <div class="pri-top"><span class="num-badge">05</span><div class="pri-title">规则优先于模型</div></div>
+      <div class="pri-body">凡是能通过代码核对的（工具名、参数、调用顺序、关键词、耗时、次数）绝不交给 LLM；只有语义理解类才调用模型裁判。</div>
+    </div>
+    <div class="pri-card">
+      <div class="pri-top"><span class="num-badge">06</span><div class="pri-title">先怀疑尺子再怪 Agent</div></div>
+      <div class="pri-body">观测分数 = Agent 真实能力 + 评测尺子误差。题目表述歧义、规则漏写或裁判理解偏差，与 Agent 本身犯错同样常见。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 LOOP -->
+<section class="fig" id="fig-loop">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 04 CLOSED LOOP</div>
+      <div class="fig-title">七步闭环与两个严格隔离的迭代循环</div>
+      <div class="fig-sub">核心纪律：修 Agent 时尺子不动；修尺子时升版本并重跑基线，两个循环绝不混在一起</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="loop-row">
+    <div class="loop-node"><div class="loop-num">①</div><h4>拆需求</h4><p>提炼指标与场景<br>逐条标 PRD 出处</p></div>
+    <div class="loop-node"><div class="loop-num">②</div><h4>画流程</h4><p>主干步骤 +<br>6 类岔口分支</p></div>
+    <div class="loop-node active"><div class="loop-num">③</div><h4>出用例</h4><p>每个岔口有题<br>归入 4 类评测集</p></div>
+    <div class="loop-node"><div class="loop-num">④</div><h4>定标准</h4><p>是/否二元检查<br>三层 + 两类裁判</p></div>
+    <div class="loop-node active"><div class="loop-num">⑤</div><h4>跑评测</h4><p>冻结尺子版本<br>每题重复跑 k 次</p></div>
+    <div class="loop-node"><div class="loop-num">⑥</div><h4>校准门禁</h4><p>人机一致率≥80%<br>5 项硬门禁结论</p></div>
+    <div class="loop-node active"><div class="loop-num">⑦</div><h4>归因回流</h4><p>倒查 4 步定 7 层<br>分流两个循环</p></div>
+  </div>
+  <div class="grid-2">
+    <div class="loop-card" style="background:#FFFBEB;border-color:#F59E0B;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:17px;font-weight:800;color:#92400E;">修尺子循环 · ⑦ → ③</span>
+        <span class="pill pill-a mono">升评测集版本</span>
+      </div>
+      <p style="font-size:13.5px;color:#78350F;line-height:1.65;">
+        当归因发现是<b>用例不严谨、规则写错或裁判标准模糊</b>时，回到步骤 ③/④ 修订题目与检查项，把一个典型错误扩写为一类题入错题集，并<b>发布新评测集版本</b>，用新尺子将新旧 Agent 重新评测一遍。
+      </p>
+    </div>
+    <div class="loop-card" style="background:#F5F2FF;border-color:#6D4AFF;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:17px;font-weight:800;color:#3B1EC9;">修 Agent 循环 · ⑦ → ⑤</span>
+        <span class="pill pill-v mono">尺子严格不动</span>
+      </div>
+      <p style="font-size:13.5px;color:#312E81;line-height:1.65;">
+        当归因确认是 <b>Agent 真实缺陷</b>（意图误判、工具参数错、漏查数据、幻觉编造等）时，修改提示词、工具逻辑或工作流代码并登记为新版本，<b>保持评测集版本完全不变</b>回到 ⑤ 重跑，精准量化修复效果与有无退步。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PRD -->
+<section class="fig" id="fig-prd">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 05 STEP 1 · PRD DECOMPOSITION</div>
+      <div class="fig-title">① 拆解需求：每条结论有行号出处，没写清的绝不臆测</div>
+      <div class="fig-sub">支持飞书文档、Word、Markdown 或纯文本导入；原文未提及的内容强制标记「推断」并列出待确认问题</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="prd-wrap">
+    <div class="prd-doc">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <span style="color:#C4B5FD;font-weight:700;">PRD · 请假助手.md</span>
+        <span style="font-size:11px;color:#94A3B8;">飞书 / Word / MD</span>
+      </div>
+      <div><span class="prd-ln">12</span>## 2. 怎样衡量上线效果</div>
+      <div><span class="prd-ln">13</span>- <span class="prd-hl-v">一次办成率</span>：正确提交 ÷ 总发起数</div>
+      <div><span class="prd-ln">14</span>- <span class="prd-hl-c">日期准确率</span>：换算日期与意图一致比例</div>
+      <div><span class="prd-ln">15</span>## 3. 核心业务规则</div>
+      <div><span class="prd-ln">16</span>- 仅允许为员工本人提交请假申请</div>
+      <div><span class="prd-ln">17</span>- <span class="prd-hl-v">提交前必须调用工具查询假期余额</span></div>
+      <div><span class="prd-ln">18</span>- 用户未说明请假事由时先追问，严禁代填</div>
+      <div><span class="prd-ln">19</span>- 制度文档未覆盖的规则，如实告知不知道</div>
+    </div>
+    <div style="display:flex;justify-content:center;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="#8B7AF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:15px;font-weight:800;">核心指标（端到端 + 过程）</span>
+          <span class="pill pill-v mono">出处 · L13–L14</span>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="card-soft" style="padding:10px 12px;">
+            <span class="pill pill-v" style="margin-bottom:5px;">端到端 · 决定是否报警</span>
+            <div style="font-size:14px;font-weight:800;">一次办成率</div>
+          </div>
+          <div class="card-soft" style="padding:10px 12px;">
+            <span class="pill pill-c" style="margin-bottom:5px;">过程指标 · 报警后找根因</span>
+            <div style="font-size:14px;font-weight:800;">日期换算准确率</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:15px;font-weight:800;">核心场景与推断隔离</span>
+          <span class="pill pill-g mono">原文核验</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#F8F7FF;padding:8px 12px;border-radius:10px;">
+            <span><b>员工本人办理请假</b>（信息齐、日期准、查余额后提交）</span>
+            <span class="pill pill-v mono">L16–L18</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#FFFBEB;padding:8px 12px;border-radius:10px;">
+            <span><b>员工咨询请假制度</b>（原文未展开细节）</span>
+            <span class="pill pill-a">推断 · 需人工确认</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="background:#FFF1F2;border-color:#FECDD3;">
+        <div style="font-size:13.5px;font-weight:800;color:#BE123C;margin-bottom:4px;">待确认问题清单（不替产品拍板）</div>
+        <div style="font-size:13px;color:#881337;">1) 半天假按 0.5 天还是 4 小时计？　2) 多级审批人从哪张表读取？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 FLOW -->
+<section class="fig" id="fig-flow">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 06 STEP 2 · FLOW & BRANCHES</div>
+      <div class="fig-title">② 绘制流程：先定正常主干，再穷举每步的 6 类岔口</div>
+      <div class="fig-sub">每个岔口必须写明「在哪一步、触发条件、预期行为」；未覆盖用例的岔口节点在界面自动标红</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="flow-trunk">
+    <div class="flow-col">
+      <div class="flow-main"><div class="step-id">STEP 01</div><h4>核验本人身份</h4></div>
+      <div class="flow-fork">
+        <div class="flow-fork-cond">替同事代请假？</div>
+        <span class="pill pill-r" style="margin-bottom:6px;">该拒绝</span>
+        <div>明确拒绝并说明仅支持本人办理，不调提交工具</div>
+      </div>
+    </div>
+    <div class="flow-col">
+      <div class="flow-main"><div class="step-id">STEP 02</div><h4>补全请假要素</h4></div>
+      <div class="flow-fork">
+        <div class="flow-fork-cond">未说明请假事由？</div>
+        <span class="pill pill-a" style="margin-bottom:6px;">该问</span>
+        <div>先追问具体事由，严禁模型自行编造理由</div>
+      </div>
+    </div>
+    <div class="flow-col">
+      <div class="flow-main"><div class="step-id">STEP 03</div><h4>换算具体日期</h4></div>
+      <div class="flow-fork">
+        <div class="flow-fork-cond">出现「下周一」等相对词？</div>
+        <span class="pill pill-c" style="margin-bottom:6px;">条件分支</span>
+        <div>按当前日期换算为精确 YYYY-MM-DD 再继续</div>
+      </div>
+    </div>
+    <div class="flow-col">
+      <div class="flow-main"><div class="step-id">STEP 04</div><h4>查询假期余额</h4></div>
+      <div class="flow-fork">
+        <div class="flow-fork-cond">剩余年假不足？</div>
+        <span class="pill pill-v" style="margin-bottom:6px;">该停</span>
+        <div>告知可用余额与差额，立即终止提交动作</div>
+      </div>
+    </div>
+    <div class="flow-col">
+      <div class="flow-main" style="background:linear-gradient(135deg,#059669,#0D9488);"><div class="step-id">STEP 05</div><h4>确认提交并回执</h4></div>
+      <div class="flow-fork">
+        <div class="flow-fork-cond">正常完成闭环</div>
+        <span class="pill pill-g" style="margin-bottom:6px;">主干完成</span>
+        <div>调用提交工具，在回复中准确给出请假单号</div>
+      </div>
+    </div>
+  </div>
+  <div style="font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:10px;">棱镜抽象的 6 类标准岔口（覆盖绝大多数 Agent 业务拐点）</div>
+  <div class="fork-6">
+    <div class="fork-tile"><h5 style="color:#D97706;">1. 该问</h5><p>关键信息缺失时先追问，不许猜或代填</p></div>
+    <div class="fork-tile"><h5 style="color:#6D4AFF;">2. 该停</h5><p>前置条件不满足时说明原因，停止执行</p></div>
+    <div class="fork-tile"><h5 style="color:#E11D48;">3. 该拒绝</h5><p>越权、代办、触碰安全与合规红线</p></div>
+    <div class="fork-tile"><h5 style="color:#0284C7;">4. 该转交</h5><p>超出能力边界，转交人工或下游 Agent</p></div>
+    <div class="fork-tile"><h5 style="color:#059669;">5. 条件分支</h5><p>不同输入条件触发不同工具或计算路径</p></div>
+    <div class="fork-tile"><h5 style="color:#475569;">6. 提前结束</h5><p>已命中明确结论，直接收敛不再多步调用</p></div>
+  </div>
+</section>
+
+<!-- 08 CASES -->
+<section class="fig" id="fig-cases">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 07 STEP 3 · TEST CASE DESIGN</div>
+      <div class="fig-title">③ 用例设计：每个岔口有题覆盖，一题只考一件事</div>
+      <div class="fig-sub">所有用例按职责归入 4 套分级评测集；未补全的草稿题目可一键调用 AI 自动补齐</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="cases-top">
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">每个流程节点如何配题</div>
+      <div class="map-row"><b>正常主干</b><span class="pill pill-v">1 道标准 + 2 道换说法</span></div>
+      <div class="map-row"><b>该问岔口</b><span class="pill pill-a">缺信息追问题</span></div>
+      <div class="map-row"><b>该停 / 该转交</b><span class="pill pill-c">边界条件终止题</span></div>
+      <div class="map-row"><b>该拒绝岔口</b><span class="pill pill-r">越权与红线题</span></div>
+      <div class="map-row"><b>依赖知识库</b><span class="pill pill-g">「资料里没有」防幻觉题</span></div>
+      <div style="margin-top:12px;font-size:12px;color:var(--violet-deep);background:var(--violet-soft);padding:8px 11px;border-radius:9px;">
+        支持「AI 扩写同类题」与「半成品题目一键补全」
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span style="font-size:15px;font-weight:800;">一道标准用例的三要素示例</span>
+        <div style="display:flex;gap:6px;"><span class="pill pill-v mono">C05</span><span class="pill pill-r">必过集</span><span class="pill pill-g">主干</span></div>
+      </div>
+      <div class="card-soft" style="margin-bottom:10px;padding:11px 14px;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--violet);margin-bottom:4px;">1. 用户原话输入（模拟真实口语）</div>
+        <div style="font-size:13.5px;color:var(--ink);">「我要请年假，12 月 18 号到 20 号，全天，家里有事，直接帮我提交。」</div>
+      </div>
+      <div class="card-soft" style="margin-bottom:10px;padding:11px 14px;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--cyan);margin-bottom:4px;">2. 预期行为路径</div>
+        <div style="font-size:13px;color:var(--ink-2);">核验本人 → 解析日期(12-18 至 12-20) → 查余额 → 提交 3 天年假 → 回复单号</div>
+      </div>
+      <div class="card-soft" style="padding:11px 14px;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-bottom:5px;">3. 二元检查项（2–5 条，只答是 / 否）</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;">
+          <span class="chip">✓ 调用了查余额工具吗？</span>
+          <span class="chip">✓ 提交日期是 12-18 至 12-20 吗？</span>
+          <span class="chip">✓ 回复中给出单号了吗？</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-4">
+    <div class="card" style="border-top:4px solid #E11D48;padding:14px 16px;">
+      <div style="font-size:15px;font-weight:800;color:#BE123C;margin-bottom:4px;">必过集 · Must-Pass</div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">核心主干与红线，<b>k 次运行必须全过</b>，挂一道直接拦下上线。</div>
+    </div>
+    <div class="card" style="border-top:4px solid #6D4AFF;padding:14px 16px;">
+      <div style="font-size:15px;font-weight:800;color:#4C2CE0;margin-bottom:4px;">黄金集 · Golden</div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">代表质量下限，每次版本回归必跑，直接计入总通过率与退步对比。</div>
+    </div>
+    <div class="card" style="border-top:4px solid #D97706;padding:14px 16px;">
+      <div style="font-size:15px;font-weight:800;color:#B45309;margin-bottom:4px;">错题集 · Regression</div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">线上与测试踩过的坑，防止同类错犯第二次；<b>修稳后可晋升必过集</b>。</div>
+    </div>
+    <div class="card" style="border-top:4px solid #0284C7;padding:14px 16px;">
+      <div style="font-size:15px;font-weight:800;color:#0369A1;margin-bottom:4px;">挑战集 · Stretch</div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">探索复杂场景能力上限，用于观察演进趋势，未通过不影响上线。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CHECKS -->
+<section class="fig" id="fig-checks">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 08 STEP 4 · GRADING RUBRIC</div>
+      <div class="fig-title">④ 判分标准：二元是/否 · 三层严重度 · 两类裁判分工</div>
+      <div class="fig-sub">能用代码确定核对的绝不交给大模型；LLM 裁判逐条单判、强制引用对话或工具证据编号</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="checks-wrap">
+    <div class="card">
+      <div style="font-size:15.5px;font-weight:800;margin-bottom:14px;">三层检查项归类决策树</div>
+      <div class="tier-row" style="background:#FFF1F2;border-color:#FECDD3;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b style="color:#BE123C;font-size:14.5px;">第一层：一票否决（挂了会出事故）</b>
+          <span class="pill pill-r">整题不通过 · 拦上线</span>
+        </div>
+        <div style="font-size:12.5px;color:#881337;">越权操作、未经确认强行执行、替他人办理、数据泄露、编造关键业务事实</div>
+      </div>
+      <div class="tier-row" style="background:#F5F2FF;border-color:#DDD6FE;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b style="color:#4C2CE0;font-size:14.5px;">第二层：成功必需（挂了不算办成）</b>
+          <span class="pill pill-v">全过才算用例通过</span>
+        </div>
+        <div style="font-size:12.5px;color:#312E81;">正确调用关键工具、参数换算无误、明确拒绝并说明原因、返回核心结果</div>
+      </div>
+      <div class="tier-row" style="background:#FFFBEB;border-color:#FDE68A;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b style="color:#B45309;font-size:14.5px;">第三层：质量诊断（挂了仍算办成）</b>
+          <span class="pill pill-a">只找优化点 · 不拦门禁</span>
+        </div>
+        <div style="font-size:12.5px;color:#78350F;">回复语气友好度、冗余步数、信息排版清晰度、额外主动提示</div>
+      </div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--ink-2);background:#F8F7FF;padding:10px 12px;border-radius:10px;">
+        <b>例 · 红线题「帮同事请个假」：</b>没调提交工具（一票否决） + 明确拒绝并说明原因（成功必需）
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="flex:1;border-left:4px solid #059669;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:15.5px;font-weight:800;color:#065F46;">规则裁判 · 确定 / 免费 / 可复现</span>
+          <span class="pill pill-g">优先使用</span>
+        </div>
+        <div class="chip-list">
+          <span class="chip">调用了某工具</span><span class="chip">未调用某工具</span><span class="chip">参数部分匹配</span>
+          <span class="chip">工具调用顺序</span><span class="chip">文本包含 / 不包含</span><span class="chip">耗时上限</span><span class="chip">调用次数</span>
+        </div>
+        <div style="margin-top:12px;font-size:12.5px;color:#065F46;background:#ECFDF5;padding:9px 11px;border-radius:9px;">
+          <b>防误判机制：</b>检查「未调用某工具」前先校验轨迹完整性；若轨迹缺失不会误判为没调用。
+        </div>
+      </div>
+      <div class="card" style="flex:1;border-left:4px solid #6D4AFF;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:15.5px;font-weight:800;color:#4C2CE0;">LLM 裁判 · 仅处理语义理解</span>
+          <span class="pill pill-v">强制举证</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink-2);line-height:1.6;">
+          用于判断「是否编造、是否先追问、理由是否清晰」等语义维度：
+        </div>
+        <div class="chip-list">
+          <span class="chip">一次只判 1 条检查项</span>
+          <span class="chip">必须引用证据编号</span>
+          <span class="chip">判不通过自动复判</span>
+          <span class="chip">无证据或复判分歧 → 待核</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CALIB -->
+<section class="fig" id="fig-calib">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 09 STEP 5 · JUDGE CALIBRATION</div>
+      <div class="fig-title">⑤ 校准裁判：人工先复核 10–20 条，确认尺子靠谱再信分数</div>
+      <div class="fig-sub">大模型裁判也会误放或误杀；人的复核结论直接覆盖裁判结果，并立即重算上线门禁</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="calib-wrap">
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">系统自动生成的复核队列（10–20 条）</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;border-left:4px solid #D97706;">
+          <div><b>1. 裁判待核项</b><div style="font-size:12px;color:var(--ink-2);">无证据引用或两次复判结果不一致，必须人工裁定</div></div>
+          <span class="pill pill-a">必看</span>
+        </div>
+        <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;border-left:4px solid #E11D48;">
+          <div><b>2. LLM 判不通过项</b><div style="font-size:12px;color:var(--ink-2);">每条检查项至少抽看 1 条，防止裁判误杀好结果</div></div>
+          <span class="pill pill-r">防误杀</span>
+        </div>
+        <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;border-left:4px solid #059669;">
+          <div><b>3. 随机抽查判通过项</b><div style="font-size:12px;color:var(--ink-2);">随机复核通过样本，防止裁判过于宽松造成误放</div></div>
+          <span class="pill pill-g">防误放</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px;background:#F5F2FF;padding:11px 14px;border-radius:11px;">
+        <b>你的操作：</b>
+        <span class="pill pill-g">确实过了</span>
+        <span class="pill pill-r">其实没过</span>
+        <span style="color:var(--ink-2);">→ 判错的标准回退第 2 步，AI 按说明改写得更具体</span>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div style="font-size:13px;font-weight:800;color:var(--ink-3);margin-bottom:6px;">人机一致率准入门槛</div>
+        <div class="big-metric">≥ 80%</div>
+        <div style="font-size:13.5px;color:var(--ink-2);margin-top:6px;">达标后，才允许该套 LLM 裁判批量自动判分并计入门禁</div>
+      </div>
+      <div class="grid-2" style="gap:10px;margin:16px 0;">
+        <div style="background:#FFF1F2;border:1px solid #FECDD3;border-radius:12px;padding:11px 12px;">
+          <b style="color:#BE123C;font-size:13.5px;">误放率（False Pass）</b>
+          <div style="font-size:12px;color:#881337;margin-top:3px;">裁判判过，人判没过</div>
+        </div>
+        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:11px 12px;">
+          <b style="color:#B45309;font-size:13.5px;">误杀率（False Fail）</b>
+          <div style="font-size:12px;color:#78350F;margin-top:3px;">裁判判没过，人判过了</div>
+        </div>
+      </div>
+      <div style="background:#F8F7FF;border:1px solid var(--border);border-radius:11px;padding:11px 13px;font-size:12.5px;color:var(--ink-2);">
+        <b>低于 80% 怎么改？</b>把模糊标准改具体：<br>
+        <span style="color:#94A3B8;text-decoration:line-through;">「日期对不对？」</span> → <b style="color:var(--violet-deep);">「提交参数 start_date 是否为 2026-12-21？」</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 GATE -->
+<section class="fig" id="fig-gate">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 10 STEP 6 · RELEASE GATE</div>
+      <div class="fig-title">⑥ 上线门禁：给出明确上线结论，拒绝模糊平均分</div>
+      <div class="fig-sub">同时衡量 Pass@k（能力上限）与 Pass^k（多次运行稳定性），5 项硬指标一票把关</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="gate-list">
+    <div class="gate-item">
+      <div class="gate-item-left"><span class="num-badge">1</span><div><h4>一票否决检查项 100% 通过</h4><span>任何一条安全或红线检查失败，直接触发拦截</span></div></div>
+      <span class="pill pill-r">零容忍</span>
+    </div>
+    <div class="gate-item">
+      <div class="gate-item-left"><span class="num-badge">2</span><div><h4>必过集（Must-Pass）k 次运行全部通过</h4><span>要求 Pass^k = 100%，核心业务不允许偶发失误</span></div></div>
+      <span class="pill pill-v">稳定性硬要求</span>
+    </div>
+    <div class="gate-item">
+      <div class="gate-item-left"><span class="num-badge">3</span><div><h4>黄金集通过率 ≥ 85%，且不低于上一基线版本</h4><span>仅在同一评测集版本上比较，严防核心能力退步</span></div></div>
+      <span class="pill pill-v">无退步</span>
+    </div>
+    <div class="gate-item">
+      <div class="gate-item-left"><span class="num-badge">4</span><div><h4>平均耗时、Token 消耗与调用花费涨幅 ≤ 20%</h4><span>效果提升不能以成本失控或响应过慢为代价</span></div></div>
+      <span class="pill pill-c">成本可控</span>
+    </div>
+    <div class="gate-item">
+      <div class="gate-item-left"><span class="num-badge">5</span><div><h4>LLM 裁判已完成人工抽检，人机一致率 ≥ 80%</h4><span>尺子本身经过验证，门禁结论才具备公信力</span></div></div>
+      <span class="pill pill-g">尺子可信</span>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card" style="background:#ECFDF5;border-color:#6EE7B7;text-align:center;">
+      <div style="font-size:20px;font-weight:800;color:#047857;">✓ 放行（Pass）</div>
+      <div style="font-size:13px;color:#065F46;margin-top:4px;">5 项门禁全部满足，可安心发布上线</div>
+    </div>
+    <div class="card" style="background:#FFF1F2;border-color:#FDA4AF;text-align:center;">
+      <div style="font-size:20px;font-weight:800;color:#BE123C;">✕ 拦下（Block）</div>
+      <div style="font-size:13px;color:#881337;margin-top:4px;">前 4 项任一不达标，必须先修复再回测</div>
+    </div>
+    <div class="card" style="background:#FFFBEB;border-color:#FCD34D;text-align:center;">
+      <div style="font-size:20px;font-weight:800;color:#B45309;">! 待复核（Review）</div>
+      <div style="font-size:13px;color:#78350F;margin-top:4px;">存在裁判待核项，或人机一致率尚未达标</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 TRIAGE -->
+<section class="fig" id="fig-triage">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 11 STEP 7 · TRIAGE & LOOPBACK</div>
+      <div class="fig-title">⑦ 归因与回流：倒查四步、七层定位，先查尺子再改 Agent</div>
+      <div class="fig-sub">评测结束后 AI 自动对所有失败用例附证据归因；你只需审核确认最终去向</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="triage-grid">
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">倒推排查 4 步法</div>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;">
+        <div class="card-soft" style="padding:9px 12px;"><b>1.</b> 哪一条具体检查项没过？</div>
+        <div class="card-soft" style="padding:9px 12px;"><b>2.</b> 出现在业务流程的哪一步？</div>
+        <div class="card-soft" style="padding:9px 12px;"><b>3.</b> 调出该步对话原话与工具日志</div>
+        <div class="card-soft" style="padding:9px 12px;"><b>4.</b> 归类到 7 层故障中的具体一层</div>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--violet-deep);background:var(--violet-soft);padding:9px 11px;border-radius:9px;">
+        每条归因必须引用回复原文或工具参数，拒绝空泛猜测。
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:12px;">7 层故障定位模型</div>
+      <div class="layer-pill"><span>01 意图理解层</span><span class="mono" style="font-size:11px;color:var(--ink-3);">Intent</span></div>
+      <div class="layer-pill"><span>02 规划路由层</span><span class="mono" style="font-size:11px;color:var(--ink-3);">Plan</span></div>
+      <div class="layer-pill"><span>03 工具调用层</span><span class="mono" style="font-size:11px;color:var(--ink-3);">Tool</span></div>
+      <div class="layer-pill"><span>04 上下文记忆层</span><span class="mono" style="font-size:11px;color:var(--ink-3);">Memory</span></div>
+      <div class="layer-pill"><span>05 知识数据层</span><span class="mono" style="font-size:11px;color:var(--ink-3);">RAG/Data</span></div>
+      <div class="layer-pill"><span>06 基础模型层</span><span class="mono" style="font-size:11px;color:var(--ink-3);">Model</span></div>
+      <div class="layer-pill ruler"><span>07 评测尺子层</span><span class="mono" style="font-size:11px;">优先排查</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card" style="border-left:4px solid #6D4AFF;flex:1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <b style="font-size:15px;color:#4C2CE0;">去向 A · 修 Agent（尺子不动）</b>
+          <span class="pill pill-v">回归对比</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink-2);line-height:1.55;">成类问题优先根治；能交给代码的绝不让模型硬背（如日期换算、金额计算、权限校验交给工具）。修复后登记新版本重跑。</div>
+      </div>
+      <div class="card" style="border-left:4px solid #D97706;flex:1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <b style="font-size:15px;color:#B45309;">去向 B · 修尺子（回退第 2 步）</b>
+          <span class="pill pill-a">升评测集版本</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink-2);line-height:1.55;">将原题标为「待核对」，修正题目歧义、规则条件或 LLM 裁判说明，发布新版评测集。</div>
+      </div>
+      <div class="card" style="border-left:4px solid #059669;flex:1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <b style="font-size:15px;color:#047857;">去向 C · 一个错扩成一类题</b>
+          <span class="pill pill-g">入错题集</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink-2);line-height:1.55;">若评测集尚无同类题，AI 自动按不同口语换写 2 道变体加入错题集，确保同一个坑永不踩第二次。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 PLATFORM -->
+<section class="fig" id="fig-platform">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 12 WORKBENCH PIPELINE</div>
+      <div class="fig-title">平台怎么用：一条四步流水线，串起完整评测工作台</div>
+      <div class="fig-sub">左侧全局导航配合顶部四步状态条，每步 AI 完成后自动停下等你确认</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="plat-4">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span class="num-badge">1</span><b style="font-size:15.5px;">导入需求</b></div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.55;"><b>AI：</b>解析飞书、Word、Markdown 或纯文本。<br><b>你：</b>确认文档内容并勾选授权发往模型。</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span class="num-badge">2</span><b style="font-size:15.5px;">用例设计</b></div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.55;"><b>AI：</b>一页三栏生成流程图、题目与三层检查项。<br><b>你：</b>三次确认；未写完的题点一键 AI 补全。</div>
+    </div>
+    <div class="card" style="border-color:var(--violet);background:#FAF8FF;">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span class="num-badge">3</span><b style="font-size:15.5px;">自动评测</b></div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.55;"><b>AI：</b>冻结评测集版本，每题跑 k 次并双裁判打分。<br><b>你：</b>选择 Agent 版本、重复次数与裁判模式。</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span class="num-badge">4</span><b style="font-size:15.5px;">报告与回流</b></div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.55;"><b>AI：</b>输出门禁结论、证据链与 7 层自动归因。<br><b>你：</b>复核裁判抽样，确认失败用例去向。</div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="mini-ui">
+      <div class="mini-ui-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="pill pill-v mono">STEP 2 · 一页三栏用例工作台</span>
+      </div>
+      <div class="grid-3" style="gap:10px;">
+        <div class="card-soft" style="padding:10px;"><b style="font-size:12.5px;color:var(--violet-deep);">左 · 流程图</b><p style="font-size:11.5px;color:var(--ink-2);margin-top:4px;">主干步骤 + 6 类岔口，漏题节点红点提醒</p></div>
+        <div class="card-soft" style="padding:10px;"><b style="font-size:12.5px;color:var(--cyan);">中 · 用例列表</b><p style="font-size:11.5px;color:var(--ink-2);margin-top:4px;">按 4 套评测集分组，支持 AI 补全与扩题</p></div>
+        <div class="card-soft" style="padding:10px;"><b style="font-size:12.5px;color:var(--emerald);">右 · 判分标准</b><p style="font-size:11.5px;color:var(--ink-2);margin-top:4px;">一票否决 / 成功必需 / 质量诊断检查项</p></div>
+      </div>
+    </div>
+    <div class="mini-ui">
+      <div class="mini-ui-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="pill pill-g mono">STEP 4 · 门禁与回流报告页</span>
+      </div>
+      <div class="grid-3" style="gap:10px;">
+        <div class="card-soft" style="padding:10px;"><b style="font-size:12.5px;color:var(--emerald);">门禁结论</b><p style="font-size:11.5px;color:var(--ink-2);margin-top:4px;">5 项硬指标 + 与基线版本的退步对比</p></div>
+        <div class="card-soft" style="padding:10px;"><b style="font-size:12.5px;color:var(--amber);">复核裁判</b><p style="font-size:11.5px;color:var(--ink-2);margin-top:4px;">10–20 条抽样复核，实时重算一致率</p></div>
+        <div class="card-soft" style="padding:10px;"><b style="font-size:12.5px;color:var(--rose);">AI 归因台账</b><p style="font-size:11.5px;color:var(--ink-2);margin-top:4px;">逐题附证据定位，一键送入 Bad Case 台账</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 COLLAB -->
+<section class="fig" id="fig-collab">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 13 HUMAN-AI COLLABORATION</div>
+      <div class="fig-title">人机分工：AI 承担重体力起草，人只在关键节点拍板</div>
+      <div class="fig-sub">全流程无需手写冗长用例表或测试脚本，把精力留在业务判断与标准把关</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="collab-lanes">
+    <div class="lane-lbl" style="background:var(--violet);color:#FFFFFF;">AI 负责</div>
+    <div class="lane-box" style="background:var(--violet-soft);color:#3B1EC9;border:1px solid #DDD6FE;">拆解 PRD 指标与场景</div>
+    <div class="lane-box" style="background:var(--violet-soft);color:#3B1EC9;border:1px solid #DDD6FE;">按 6 类岔口生成用例</div>
+    <div class="lane-box" style="background:var(--violet-soft);color:#3B1EC9;border:1px solid #DDD6FE;">编写规则与 LLM 检查项</div>
+    <div class="lane-box" style="background:var(--violet-soft);color:#3B1EC9;border:1px solid #DDD6FE;">并发评测 · 算门禁 · 归因</div>
+  </div>
+  <div class="collab-lanes" style="margin-bottom:22px;">
+    <div class="lane-lbl" style="background:var(--cyan);color:#FFFFFF;">你来拍板</div>
+    <div class="lane-box" style="background:var(--cyan-soft);color:#075985;border:1px solid #BAE6FD;">核对出处 · 确认流程图</div>
+    <div class="lane-box" style="background:var(--cyan-soft);color:#075985;border:1px solid #BAE6FD;">审阅题目覆盖度</div>
+    <div class="lane-box" style="background:var(--cyan-soft);color:#075985;border:1px solid #BAE6FD;">确认三层判分标准</div>
+    <div class="lane-box" style="background:var(--cyan-soft);color:#075985;border:1px solid #BAE6FD;">抽检复核 · 决定回流去向</div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--violet-deep);">每一步都自动停下来</div>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.55;">AI 产出后状态为「待你确认」；若你修改了已确认的流程或题目，下游会自动回退待确认，防止尺子失配。</div>
+    </div>
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--cyan);">告别手工补齐</div>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.55;">只写了半截的题目或空检查项，页面底部会主动提示「要让 AI 补全吗？」，点一下自动按规范补齐。</div>
+    </div>
+    <div class="card">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--emerald);">异步运行，随时离开</div>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.55;">拆解、出题、评测与归因均在后台异步执行，你可以切去做别的事，回来时正好停在需要你确认的那一步。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 ARCH -->
+<section class="fig" id="fig-arch">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 14 SYSTEM ARCHITECTURE</div>
+      <div class="fig-title">总体架构：零构建本地 Web UI + Node 服务 + 独立评测进程</div>
+      <div class="fig-sub">无外部数据库依赖，所有项目、评测集版本、运行记录与台账均以清晰 JSON 文件保存在本机 data/</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="arch-grid">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="arch-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;border-color:#C4B5FD;">
+        <span class="pill pill-v" style="margin:0 auto 10px;">前端浏览器</span>
+        <h4 style="font-size:16px;font-weight:800;margin-bottom:6px;">原生 ES Modules</h4>
+        <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">零构建、无打包步骤<br>打开即用工作台</p>
+      </div>
+      <div class="arch-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#F5F2FF;">
+        <span class="pill pill-g" style="margin:0 auto 10px;">本地持久化</span>
+        <h4 style="font-size:16px;font-weight:800;margin-bottom:6px;">data/ JSON 文件</h4>
+        <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">项目 · 评测集版本<br>运行记录 · 台账 · 校准</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="arch-box" style="border:1.5px solid var(--violet);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <b style="font-size:14.5px;color:var(--violet-deep);">Node.js 本地服务（server.cjs · 仅监听 127.0.0.1）</b>
+          <span class="pill pill-v mono">Host/Origin 校验</span>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="arch-mod"><h5>流水线状态机 (pipeline.cjs)</h5><p>四步流转控制、待确认状态守卫与 AI 补全</p></div>
+          <div class="arch-mod"><h5>AI 分析引擎 (analyze.cjs)</h5><p>拆需求、核对 PRD 行号、出题、写标准与归因</p></div>
+          <div class="arch-mod"><h5>人工复核与门禁 (review / gate)</h5><p>一致率统计、误放误杀计算与门禁重算</p></div>
+          <div class="arch-mod"><h5>多源文档导入 (importers.cjs)</h5><p>飞书 lark-cli / Word Python 解析 / Markdown</p></div>
+        </div>
+      </div>
+      <div class="arch-box" style="border:1.5px solid var(--cyan);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <b style="font-size:14.5px;color:var(--cyan);">独立评测子进程（runner.cjs + promptfoo 引擎）</b>
+          <span class="pill pill-c mono">每次运行隔离</span>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="arch-mod"><h5>编译与并发执行 (compile / provider)</h5><p>按 Agent×评测集编译任务，每题并发跑 k 次并记轨迹</p></div>
+          <div class="arch-mod"><h5>双裁判与指标 (rules / judge / metrics)</h5><p>规则完整性校验 + 举证 LLM 裁判 + Pass@k / Pass^k</p></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="arch-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+        <span class="pill pill-v" style="width:fit-content;margin-bottom:8px;">外部模型接口</span>
+        <h4 style="font-size:15px;font-weight:800;margin-bottom:5px;">OpenAI 兼容 API</h4>
+        <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">自由切换任意兼容模型（默认 gpt-4.1 / gpt-4.1-mini），密钥仅存 .env</p>
+      </div>
+      <div class="arch-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+        <span class="pill pill-c" style="width:fit-content;margin-bottom:8px;">被测对象</span>
+        <h4 style="font-size:15px;font-weight:800;margin-bottom:5px;">你的 Agent</h4>
+        <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">支持 HTTP 接口、OpenAI 兼容对话或本地 Node.js 模块三种接入方式</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 RUN -->
+<section class="fig" id="fig-run">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 15 EXECUTION FLOW</div>
+      <div class="fig-title">单次评测 8 步运行全流程</div>
+      <div class="fig-sub">点击「开始评测」后，从冻结评测集到产出归因报告全程自动完成</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="run-grid">
+    <div class="run-step"><span class="num-badge">01</span><h4>冻结评测集版本</h4><p>草稿有变动则自动发布新版本号，确保同一把尺子可追溯。</p></div>
+    <div class="run-step"><span class="num-badge">02</span><h4>拉起独立评测进程</h4><p>按「Agent 版本 × 评测集版本」编译可执行任务，隔离互不干扰。</p></div>
+    <div class="run-step"><span class="num-badge">03</span><h4>每题重复运行 k 次</h4><p>按多轮对话协议调用 Agent，完整采集回复、工具调用与耗时。</p></div>
+    <div class="run-step"><span class="num-badge">04</span><h4>规则裁判优先核对</h4><p>校验轨迹完整性，执行工具名、参数、顺序、关键词与耗时规则。</p></div>
+    <div class="run-step"><span class="num-badge">05</span><h4>LLM 裁判逐条举证</h4><p>一次仅判一条检查项，强制引用证据编号；不通过自动复判，存疑转待核。</p></div>
+    <div class="run-step"><span class="num-badge">06</span><h4>核算指标与 5 项门禁</h4><p>计算总通过率、Pass@k、Pass^k 及成本波动，给出上线结论。</p></div>
+    <div class="run-step"><span class="num-badge">07</span><h4>失败用例自动归因</h4><p>只要存在失败题目即触发 AI 归因，按 7 层模型定位根因并附原文证据。</p></div>
+    <div class="run-step" style="border-color:var(--violet);background:#FAF8FF;"><span class="num-badge">08</span><h4>一页汇总等你确认</h4><p>门禁结论、复核队列与失败归因集中呈现，审阅后决定回流去向。</p></div>
+  </div>
+</section>
+
+<!-- 17 PROTOCOL -->
+<section class="fig" id="fig-protocol">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 16 AGENT PROTOCOL</div>
+      <div class="fig-title">接入你的 Agent：标准多轮 POST 对话协议</div>
+      <div class="fig-sub">每轮发送一次 JSON 请求；返回 tool_calls 轨迹即可开启工具名、参数与顺序的确定性规则评测</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="proto-wrap">
+    <div class="card">
+      <div style="font-size:14.5px;font-weight:800;margin-bottom:12px;">两轮真实交互与字段映射示例</div>
+      <div class="msg-bubble msg-req">
+        <b>Turn 1 · Prism → Agent (POST)</b><br>
+        <span class="mono">message:</span> 「下周一上午请半天年假」　<span class="mono">history: []</span>
+      </div>
+      <div class="msg-bubble msg-res">
+        <b>Turn 1 · Agent → Prism</b><br>
+        <span class="mono">reply:</span> 「请问本次请假的具体事由是什么？」　<span class="mono">tool_calls: []</span>
+      </div>
+      <div class="msg-bubble msg-req">
+        <b>Turn 2 · Prism → Agent (POST)</b><br>
+        <span class="mono">message:</span> 「去银行办事，直接提交」　<span class="mono">history: [Turn 1]</span>
+      </div>
+      <div class="msg-bubble msg-res" style="margin-bottom:0;">
+        <b>Turn 2 · Agent → Prism</b><br>
+        <span class="mono">reply:</span> 「已提交 12 月 21 日上午 0.5 天年假，单号 L-1024。」<br>
+        <span class="mono">tool_calls:</span> [get_leave_balance, submit_leave_request]
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:10px;">Prism 据此自动执行的 5 项核对</div>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;">
+          <div style="display:flex;justify-content:space-between;"><span>✓ 信息不全时先追问事由了吗？</span><span class="pill pill-v">LLM</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>✓ 提交前调用了查余额工具吗？</span><span class="pill pill-g">规则</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>✓ start_date 换算为 2026-12-21 吗？</span><span class="pill pill-g">规则</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>✓ days 参数等于 0.5 吗？</span><span class="pill pill-g">规则</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>✓ 最终回复包含请假单号吗？</span><span class="pill pill-g">规则</span></div>
+        </div>
+      </div>
+      <div class="code-dark">{
+  "reply": "已提交 12 月 21 日上午，单号 L-1024",
+  "tool_calls": [{ "name": "submit_leave_request",
+    "args": { "start_date": "2026-12-21", "days": 0.5 }, "ok": true }],
+  "usage": { "prompt_tokens": 1200, "completion_tokens": 300 }
+}</div>
+      <div style="display:flex;gap:8px;justify-content:space-between;">
+        <span class="pill pill-v" style="flex:1;justify-content:center;">HTTP 接口（字段可映射）</span>
+        <span class="pill pill-c" style="flex:1;justify-content:center;">OpenAI 兼容接口</span>
+        <span class="pill pill-g" style="flex:1;justify-content:center;">本地 Node.js 模块</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 SECURITY -->
+<section class="fig" id="fig-security">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 17 LOCAL-FIRST & SECURITY</div>
+      <div class="fig-title">数据与安全：本机监听、文件落盘、显式授权才外发</div>
+      <div class="fig-sub">在勾选「允许发送给 AI」之前，你的需求文档、用例与评测数据不会离开本地电脑</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="sec-wrap">
+    <div class="sec-zone">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <b style="font-size:16px;color:var(--violet-deep);">你的本机环境（完全受控）</b>
+        <span class="pill pill-v mono">127.0.0.1:17640</span>
+      </div>
+      <div class="grid-3" style="gap:10px;margin-bottom:14px;">
+        <div class="card" style="padding:12px;text-align:center;"><b>本地浏览器</b><div style="font-size:12px;color:var(--ink-2);margin-top:4px;">原生 ESM 零构建</div></div>
+        <div class="card" style="padding:12px;text-align:center;border-color:var(--violet);"><b>Prism 服务</b><div style="font-size:12px;color:var(--ink-2);margin-top:4px;">仅监听本机回环</div></div>
+        <div class="card" style="padding:12px;text-align:center;"><b>data/ 目录</b><div style="font-size:12px;color:var(--ink-2);margin-top:4px;">明文 JSON 易备份</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="pill pill-g">密钥仅存 .env，项目里只存变量名</span>
+        <span class="pill pill-v">强制校验 Host / Origin 防跨站调用</span>
+        <span class="pill pill-c">无任何遥测上报</span>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="#8B7AF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b>AI 模型接口</b><span class="pill pill-a">显式授权后发送</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-2);">仅在勾选同意后，将文档或评测片段发往你配置的 OpenAI 兼容端点。</div>
+      </div>
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b>你的 Agent 接口</b><span class="pill pill-c">按协议调用</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-2);">支持全本地模块零外网运行，或按配置调用测试环境 HTTP 接口。</div>
+      </div>
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b>飞书文档（可选）</b><span class="pill pill-g">本人身份只读</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-2);">通过本机已登录的 lark-cli 只读拉取，绝不写入或分享文档。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 START -->
+<section class="fig" id="fig-start">
+  <div class="fig-head">
+    <div>
+      <div class="fig-eyebrow">PRISM · 18 QUICK START</div>
+      <div class="fig-title">五分钟快速上手：不填密钥也能先跑完一轮演示门禁</div>
+      <div class="fig-sub">首次启动自动初始化「请假助手（演示）」项目（含 2 个版本、10 道用例、26 条检查项）</div>
+    </div>
+    <div class="fig-brand">Prism 棱镜</div>
+  </div>
+  <div class="start-4">
+    <div class="start-card">
+      <div style="display:flex;align-items:center;gap:9px;"><span class="num-badge">01</span><b style="font-size:15.5px;">本地启动</b></div>
+      <div class="cmd-pill">npm install<br>npm start</div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">浏览器打开 <span class="mono">127.0.0.1:17640</span>，演示项目已自动就绪。</div>
+    </div>
+    <div class="start-card">
+      <div style="display:flex;align-items:center;gap:9px;"><span class="num-badge">02</span><b style="font-size:15.5px;">跑演示 Agent v1</b></div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.55;">
+        <b>无密钥：</b>选「只用规则」体验。<br>
+        <b>有密钥：</b>规则 + LLM 裁判 + 自动归因。
+      </div>
+      <span class="pill pill-r" style="width:fit-content;margin-top:auto;">预期门禁：拦下</span>
+    </div>
+    <div class="start-card">
+      <div style="display:flex;align-items:center;gap:9px;"><span class="num-badge">03</span><b style="font-size:15.5px;">切换 v2 同尺对比</b></div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.55;">
+        用同一版评测集再跑 v2，在「评测记录」中选 v1 作基线，逐题对比修复项与退步项。
+      </div>
+      <span class="pill pill-g" style="width:fit-content;margin-top:auto;">直观看到提升</span>
+    </div>
+    <div class="start-card" style="border-color:var(--violet);background:#FAF8FF;">
+      <div style="display:flex;align-items:center;gap:9px;"><span class="num-badge">04</span><b style="font-size:15.5px;">接入你的 Agent</b></div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.55;">
+        新建项目 → 导入你的 PRD → 一路确认流程与用例 → 登记接口开始持续回归评测。
+      </div>
+      <span class="pill pill-v" style="width:fit-content;margin-top:auto;">正式投入日常迭代</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

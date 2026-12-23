@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 220 140">
+ <defs>
+   <linearGradient id="edge"><stop stop-color="#9980ff"/><stop offset=".45" stop-color="#7351f5"/><stop offset=".51" stop-color="#5c38e7"/><stop offset="1" stop-color="#9878ff"/></linearGradient>
+   <linearGradient id="face" x2=".94" y2=".6"><stop stop-color="#f7f3ff"/><stop offset=".48" stop-color="#c7bbff"/><stop offset="1" stop-color="#8971ff"/></linearGradient>
+   <linearGradient id="top" x2=".9" y2=".6"><stop stop-color="#d6edff"/><stop offset=".5" stop-color="#e0daff"/><stop offset="1" stop-color="#a38bff"/></linearGradient>
+   <pattern id="net" width="38" height="20" patternUnits="userSpaceOnUse"><path d="M0 0l38 20m0-20L0 20" stroke="#ae97fd" stroke-width=".65" opacity=".5"/></pattern>
+   <radialGradient id="glow"><stop stop-color="#7255ed" stop-opacity=".45"/><stop offset="1" stop-color="#9477f6" stop-opacity="0"/></radialGradient>
+   <path id="diamond" d="M-51-4-8-27Q0-31 8-27L51-4Q59 0 51 4L8 27Q0 31-8 27L-51 4Q-59 0-51-4Z"/>
+   <g id="glass"><path fill="url(#edge)" d="M-55 0v6q0 2 4 4L-8 33Q0 37 8 33l43-23q4-2 4-4V0Z"/><use xlink:href="#diamond" fill="url(#face)" stroke="white" stroke-width="1.2"/></g>
+   <path id="star" d="M0-8Q1-1 7 0 1 1 0 8-1 1-7 0-1-1 0-8" fill="#886aff"/>
+ </defs>
+ <path fill="url(#net)" d="M0 80 150 0h70v96L130 140H50Z" opacity=".5"/>
+ <ellipse cx="120" cy="100" rx="80" ry="39" fill="url(#glow)"/>
+ <g transform="translate(122 88)">
+  <use xlink:href="#diamond" transform="translate(0 6) scale(1.36)" stroke="#aea0fc" stroke-dasharray="3 4" fill="none"/>
+  <use xlink:href="#glass" opacity=".65"/>
+  <use xlink:href="#glass" y="-21" opacity=".82"/>
+  <use xlink:href="#glass" y="-43"/>
+  <use xlink:href="#diamond" y="-43" fill="url(#top)" stroke="white"/>
+  <path d="M-48-43 0-69 48-43 0-17Z" fill="none" stroke="white" opacity=".6"/>
+  <path d="m-19-44 17 9 23-13" stroke="#7959f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="m-19-46 17 9 23-13" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+ <use xlink:href="#star" x="55" y="43"/><use xlink:href="#star" x="185" y="68"/>
+ <use xlink:href="#star" transform="translate(174 22) scale(.6)"/><circle cx="44" cy="89" r="2.2" fill="#ac93ff"/>
+</svg>

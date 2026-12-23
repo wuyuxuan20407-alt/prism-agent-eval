@@ -1,0 +1,25 @@
+// Shared 24px stroke grid. Icons in labeled controls are decorative.
+const paths = {
+  pipeline: "M3 4h7v6H3zM14 14h7v6h-7zM10 7h5q3 0 3 3v4M6 10v5q0 2 3 2h5",
+  report: "M6 3h9l5 5v11q0 2-2 2H6q-2 0-2-2V5q0-2 2-2ZM8 16v-3m4 3V9m4 7v-5",
+  badcase: "M6 5h12a2 2 0 0 1 2 2v13H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M3 17q0-2 3-2h14M11.5 8v2m0 2h.01",
+  versions: "m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",
+  agents: "M8 6h8q5 0 5 5v4q0 4-5 4H8q-5 0-5-4v-4q0-5 5-5Zm4 0V3m-1 0h2m-5 8v3m8-3v3M1 12v2m22-2v2",
+  settings: "M10 2h4l.7 2.5 2 .9L19 4.3l2 3.5-1.8 2 .2 2.1L22 13l-1.3 4-2.6-.2-1.7 1.6.2 2.2L13 22l-1.4-2-2.3-.3-1.8 1.5-3.2-2.5.8-2.5-1.2-1.9L2 14v-4l2.3-.7 1-2-.7-2L8 3.4l1.5 1ZM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0",
+  panel: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16",
+  folder: "M3 7q0-2 2-2h5l2 2h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Z M3 10h18",
+  guide: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  plus: "M5 12h14M12 5v14", minus: "M5 12h14",
+  next: "m9 6 6 6-6 6", back: "M20 12H4m7-7-7 7 7 7",
+  check: "m5 12 4.5 4.5L19 7", close: "M6 6l12 12M18 6 6 18",
+  play: "M6 4q0-1 1-.5l13 8q1 .5 0 1l-13 8q-1 .5-1-.5Z",
+  sliders: "M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+  bolt: "M14 2 4 14h7l-1 8 10-12h-7Z",
+  shield: "M12 2q5 3 9 3 0 13-9 17Q3 18 3 5q4 0 9-3Zm-4 10 3 3 5-6",
+  pc: "M5 4h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm7 13v4m-5 0h10",
+  sparkle: "M10 5q1 9 9 9-8 1-9 8-1-7-8-8 7-1 8-9ZM18 2v7m-3.5-3.5h7",
+  feishu: "M9 14l6-6M8 10l-4 4a4.3 4.3 0 0 0 6 6l4-4m2-2 4-4a4.3 4.3 0 0 0-6-6l-4 4",
+  file: "M3 15v4q0 2 2 2h14q2 0 2-2v-4M12 16V3m-6 6 6-6 6 6",
+  paste: "M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8m-8 4h5",
+};
+export const icon = (name) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;

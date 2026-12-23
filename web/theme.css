@@ -1,0 +1,48 @@
+/* Prism · surface, typography and state tokens */
+:root {
+  color-scheme: light;
+  --primary: #6646ed;
+  --primary-foreground: white;
+  --zh-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --zh-display: var(--zh-sans);
+  --zh-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --zh-canvas: #f6f7fc;
+  --zh-rail: #f7f8fd;
+  --zh-surface: #fff;
+  --zh-surface-tint: #f4f3ff;
+  --zh-code: #f2f4fa;
+  --zh-glass: rgba(255,255,255,.94);
+  --zh-ink: #1b2038;
+  --zh-ink-soft: #414962;
+  --zh-muted: #667089;
+  --zh-faint: #737e96;
+  --zh-tab-ink: var(--primary);
+  --zh-wash: #f5f5fc;
+  --zh-wash-strong: #eeeaff;
+  --zh-hair: #e9ebf3;
+  --zh-edge: #dfe2ed;
+  --zh-edge-strong: #b6aeed;
+  --zh-selection: #dcd6ff;
+  --zh-focus-blue: #5e43d9;
+  --zh-ok: #008263;
+  --zh-ok-tint: #dcf8ef;
+  --zh-warn: #a85f08;
+  --zh-warn-tint: #fff3da;
+  --zh-bad: #c62d53;
+  --zh-bad-tint: #ffedf1;
+  --zh-info-tint: #f0edff;
+  --zh-topbar-h: 64px;
+  --zh-r-xs: 5px;
+  --zh-r-sm: 7px;
+  --zh-r-ctl: 9px;
+  --zh-r-tile: 10px;
+  --zh-r-menu: 12px;
+  --zh-r-card: 16px;
+  --zh-shadow-ring: 0 0 0 1px #e7e9f2, 0 3px 10px #30386c05;
+  --zh-shadow-tile: 0 0 0 1px #e0e3f0, 0 3px 5px #30386c0a;
+  --zh-shadow-float: 0 0 0 1px #e5e7f1, 0 12px 50px #20276622;
+  --zh-shadow-focus: 0 0 0 1px var(--primary), 0 0 0 4px #7453fc1f;
+  --zh-ease: cubic-bezier(.4,0,.2,1);
+  --zh-dur-fast: 120ms;
+  --zh-dur-panel: 160ms;
+}
